@@ -56,7 +56,7 @@
 
 <div class="container">
   <h1>Privacy Policy</h1>
-  <p class="meta">Last updated: March 2026</p>
+  <p class="meta">Last updated: December 2026</p>
 
   <p>VocaChef ("we", "our", or "us") is committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights regarding your data when you use the VocaChef mobile application and website (vocachef.com).</p>
 
@@ -66,9 +66,12 @@
   <p>We collect only the information necessary to provide the VocaChef service:</p>
   <ul>
     <li><strong>Account information:</strong> If you create an account, we store your email address and authentication credentials via Firebase Authentication.</li>
-    <li><strong>Usage data:</strong> Number of cooking sessions used, subscription status, and app language preference.</li>
-    <li><strong>Recipe inputs:</strong> Text you enter or paste into the app to generate or import recipes. This is sent to our AI service (OpenAI) to generate recipe content and is not permanently stored by us.</li>
-    <li><strong>Voice data:</strong> Voice recognition is processed entirely on your device using your operating system's built-in speech recognition. We do not record, transmit, or store your voice.</li>
+    <li><strong>Usage data:</strong> Number of AI actions used, subscription status, and app language preference.</li>
+    <li><strong>Recipe inputs:</strong> Text you enter or paste into the app to generate or import recipes. This is sent to our AI service (OpenAI) to generate recipe content. We do not store it in our database, but part of it appears in our server logs (see below).</li>
+    <li><strong>Saved recipes:</strong> Recipes you save to your cookbook are stored in your account until you delete them or delete your account.</li>
+    <li><strong>Photos:</strong> If you import a recipe from a photo, the image is sent to our server and passed to Google Cloud Vision to read the text. The text extracted from the photo is then sent to OpenAI to structure the recipe. We do not store the photo: it is held in memory only while it is processed, and it never appears in our server logs. Our server logs do record your user ID and the imported recipe's title.</li>
+    <li><strong>Audio:</strong> VocaChef does not use your microphone and does not record your voice. Recipe steps are read aloud using text-to-speech, which means the step text is sent to a speech service to generate the audio.</li>
+    <li><strong>Server logs:</strong> Our server logs record your user ID, recipe titles, the first 80 characters of what you type when asking for a recipe, links you import recipes from, and subscription purchase details.</li>
     <li><strong>Device information:</strong> Basic device type and OS version for debugging purposes.</li>
   </ul>
 
@@ -76,7 +79,7 @@
   <ul>
     <li>To generate personalized recipes using AI</li>
     <li>To manage your account and subscription</li>
-    <li>To track your session usage against your plan limits</li>
+    <li>To track your AI action usage against your plan limits</li>
     <li>To improve the app's performance and fix bugs</li>
     <li>To communicate with you about your account or support requests</li>
   </ul>
@@ -84,17 +87,19 @@
   <h2>3. Data Sharing</h2>
   <p>We do not sell your personal data. We share data only with the following third-party services necessary to operate VocaChef:</p>
   <ul>
-    <li><strong>OpenAI:</strong> Recipe text inputs are sent to OpenAI's API to generate recipe content. OpenAI's privacy policy applies to this data.</li>
+    <li><strong>OpenAI:</strong> Recipe text inputs, including text extracted from imported photos, are sent to OpenAI's API to generate recipe content. For some languages, recipe step text is also sent to OpenAI to generate spoken audio. OpenAI's privacy policy applies.</li>
+    <li><strong>Google Cloud Vision:</strong> Photos you import are sent to Google Cloud Vision to read the recipe text. Google's privacy policy applies.</li>
+    <li><strong>Microsoft Azure:</strong> For some languages, recipe step text is sent to Azure's text-to-speech service to generate spoken audio. Microsoft's privacy policy applies.</li>
     <li><strong>Firebase (Google):</strong> Used for authentication and usage tracking. Google's privacy policy applies.</li>
-    <li><strong>Google Play:</strong> Subscription and billing are managed by Google Play. Google's privacy policy applies.</li>
-    <li><strong>Railway:</strong> Our backend server is hosted on Railway. No personal data is permanently stored on Railway beyond server logs.</li>
+    <li><strong>Google Play and the Apple App Store:</strong> Subscription and billing are managed by Google Play on Android and by the Apple App Store on iOS. Google's or Apple's privacy policy applies, depending on your device.</li>
+    <li><strong>Railway:</strong> Our backend server is hosted on Railway. Apart from the server logs described in section 1, we do not store personal data on Railway.</li>
   </ul>
 
-  <h2>4. Voice & Microphone</h2>
-  <p>VocaChef uses your device microphone solely for the hands-free voice command feature. All voice processing happens on-device using Android's built-in speech recognition engine. We do not have access to your microphone audio, and no voice data is transmitted to our servers.</p>
+  <h2>4. Audio & Microphone</h2>
+  <p>VocaChef does not use your device microphone and does not record, transmit, or store your voice. Recipe steps are read aloud using text-to-speech: the step text is sent from our server to Microsoft Azure or OpenAI, depending on your language, to generate the audio.</p>
 
   <h2>5. Data Retention</h2>
-  <p>We retain your account data for as long as your account is active. If you delete your account, we will delete your personal data within 30 days. Recipe inputs are not stored after the session ends.</p>
+  <p>We retain your account data for as long as your account is active. If you delete your account, we will delete your personal data within 30 days. Recipe inputs and photos you import are not stored in our database after your request is processed (see "Server logs" in section 1).</p>
 
   <h2>6. Children's Privacy</h2>
   <p>VocaChef is not directed at children under 18. We do not knowingly collect personal information from children under 18. If you believe a child has provided us with personal information, please contact us and we will delete it promptly.</p>

@@ -67,12 +67,13 @@
   <ul>
     <li><strong>Account information:</strong> If you create an account, we store your email address and authentication credentials via Firebase Authentication.</li>
     <li><strong>Usage data:</strong> Number of AI actions used, subscription status, and app language preference.</li>
-    <li><strong>Recipe inputs:</strong> Text you enter or paste into the app to generate or import recipes. This is sent to our AI service (OpenAI) to generate recipe content. We do not store it in our database, but part of it appears in our server logs (see below).</li>
+    <li><strong>Recipe inputs:</strong> Text you enter or paste into the app to generate or import recipes. This is sent to our AI service (OpenAI) to generate recipe content. We do not store it in our database or write it to our server logs.</li>
     <li><strong>Saved recipes:</strong> Recipes you save to your cookbook are stored in your account until you delete them or delete your account.</li>
-    <li><strong>Photos:</strong> If you import a recipe from a photo, the image is sent to our server and passed to Google Cloud Vision to read the text. The text extracted from the photo is then sent to OpenAI to structure the recipe. We do not store the photo: it is held in memory only while it is processed, and it never appears in our server logs. Our server logs do record your user ID and the imported recipe's title.</li>
+    <li><strong>Photos:</strong> If you import a recipe from a photo, the image is sent to our server and passed to Google Cloud Vision to read the text. The text extracted from the photo is then sent to OpenAI to structure the recipe. We do not store the photo: it is held in memory only while it is processed. Neither the photo nor its text is written to our server logs.</li>
     <li><strong>Audio:</strong> VocaChef does not use your microphone and does not record your voice. Recipe steps are read aloud using text-to-speech, which means the step text is sent to a speech service to generate the audio.</li>
-    <li><strong>Server logs:</strong> Our server logs record your user ID, recipe titles, the first 80 characters of what you type when asking for a recipe, links you import recipes from, and subscription purchase details.</li>
-    <li><strong>Device information:</strong> Basic device type and OS version for debugging purposes.</li>
+    <li><strong>Server logs:</strong> Our server logs record technical events only, such as which feature was used, counts, status codes and error types. They do not include your user ID, email address, what you type, links you import, recipe titles or purchase details. Older server logs may contain user IDs and activity details. All server logs expire within about 90 days.</li>
+    <li><strong>Analytics:</strong> We use Firebase Analytics to understand how the app is used. The app sends events such as app opens, sign-in method (Google or Apple), recipes generated, parsed, saved and completed, steps viewed, imports started (camera, gallery or paste), paywall views, subscription purchases (with the plan's product ID), star ratings and language changes. Some events include your app language, the length of a recipe request (not its text), the name of an ingredient you ask a substitute for, or the name of a Pick of the Day dish you tap. Firebase also collects standard device and app information, such as device model, OS version, app version and an app-instance identifier. We do not send your user ID or email address to Analytics.</li>
+    <li><strong>Crash reports:</strong> We use Firebase Crashlytics to receive reports when the app crashes. A report includes technical details of the error, your device model, OS version and app language. We do not send your user ID or email address to Crashlytics.</li>
   </ul>
 
   <h2>2. How We Use Your Information</h2>
@@ -90,7 +91,7 @@
     <li><strong>OpenAI:</strong> Recipe text inputs, including text extracted from imported photos, are sent to OpenAI's API to generate recipe content. For some languages, recipe step text is also sent to OpenAI to generate spoken audio. OpenAI's privacy policy applies.</li>
     <li><strong>Google Cloud Vision:</strong> Photos you import are sent to Google Cloud Vision to read the recipe text. Google's privacy policy applies.</li>
     <li><strong>Microsoft Azure:</strong> For some languages, recipe step text is sent to Azure's text-to-speech service to generate spoken audio. Microsoft's privacy policy applies.</li>
-    <li><strong>Firebase (Google):</strong> Used for authentication and usage tracking. Google's privacy policy applies.</li>
+    <li><strong>Firebase (Google):</strong> Used for sign-in, usage tracking, saved recipes, analytics and crash reports. Google's privacy policy applies.</li>
     <li><strong>Google Play and the Apple App Store:</strong> Subscription and billing are managed by Google Play on Android and by the Apple App Store on iOS. Google's or Apple's privacy policy applies, depending on your device.</li>
     <li><strong>Railway:</strong> Our backend server is hosted on Railway. Apart from the server logs described in section 1, we do not store personal data on Railway.</li>
   </ul>
@@ -99,7 +100,9 @@
   <p>VocaChef does not use your device microphone and does not record, transmit, or store your voice. Recipe steps are read aloud using text-to-speech: the step text is sent from our server to Microsoft Azure or OpenAI, depending on your language, to generate the audio.</p>
 
   <h2>5. Data Retention</h2>
-  <p>We retain your account data for as long as your account is active. If you delete your account, we will delete your personal data within 30 days. Recipe inputs and photos you import are not stored in our database after your request is processed (see "Server logs" in section 1).</p>
+  <p>We keep your account, saved recipes and usage data for as long as your account is active. When you delete your account in the app, your account, saved recipes and usage data are deleted. If you ask us by email to delete your account instead, we will do so within 30 days.</p>
+  <p>Server logs are not deleted with your account: they expire separately, within about 90 days. Analytics and crash data are not linked to your user ID or email address, so they are not removed when you delete your account.</p>
+  <p>Recipe inputs and photos you import are not stored in our database after your request is processed.</p>
 
   <h2>6. Children's Privacy</h2>
   <p>VocaChef is not directed at children under 18. We do not knowingly collect personal information from children under 18. If you believe a child has provided us with personal information, please contact us and we will delete it promptly.</p>
